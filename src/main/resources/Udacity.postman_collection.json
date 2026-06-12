@@ -1,0 +1,286 @@
+{
+	"info": {
+		"_postman_id": "critter-chronologer-collection",
+		"name": "Critter Chronologer",
+		"description": "Requests for exercising the Critter Chronologer API. The server runs on http://localhost:8082. Run them roughly top to bottom: create a customer, create a pet for that customer, create an employee, set the employee's availability, then create and look up schedules.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Save Customer",
+			"request": {
+				"method": "POST",
+				"header": [
+					{ "key": "Content-Type", "value": "application/json" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"Mrs. McPet\",\n    \"phoneNumber\": \"555-1212\",\n    \"notes\": \"Prefers morning visits.\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8082/user/customer",
+					"protocol": "http",
+					"host": [ "localhost" ],
+					"port": "8082",
+					"path": [ "user", "customer" ]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get All Customers",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8082/user/customer",
+					"protocol": "http",
+					"host": [ "localhost" ],
+					"port": "8082",
+					"path": [ "user", "customer" ]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Owner By Pet",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8082/user/customer/pet/1",
+					"protocol": "http",
+					"host": [ "localhost" ],
+					"port": "8082",
+					"path": [ "user", "customer", "pet", "1" ]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Save Employee",
+			"request": {
+				"method": "POST",
+				"header": [
+					{ "key": "Content-Type", "value": "application/json" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"Sam Skilled\",\n    \"skills\": [\"PETTING\", \"FEEDING\", \"WALKING\"]\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8082/user/employee",
+					"protocol": "http",
+					"host": [ "localhost" ],
+					"port": "8082",
+					"path": [ "user", "employee" ]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Employee",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8082/user/employee/1",
+					"protocol": "http",
+					"host": [ "localhost" ],
+					"port": "8082",
+					"path": [ "user", "employee", "1" ]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add Employee Schedule",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{ "key": "Content-Type", "value": "application/json" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "[\"MONDAY\", \"TUESDAY\", \"WEDNESDAY\"]"
+				},
+				"url": {
+					"raw": "http://localhost:8082/user/employee/1",
+					"protocol": "http",
+					"host": [ "localhost" ],
+					"port": "8082",
+					"path": [ "user", "employee", "1" ]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Check Availability",
+			"request": {
+				"method": "GET",
+				"header": [
+					{ "key": "Content-Type", "value": "application/json" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"skills\": [\"PETTING\"],\n    \"date\": \"2019-12-25\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8082/user/employee/availability",
+					"protocol": "http",
+					"host": [ "localhost" ],
+					"port": "8082",
+					"path": [ "user", "employee", "availability" ]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Save Pet",
+			"request": {
+				"method": "POST",
+				"header": [
+					{ "key": "Content-Type", "value": "application/json" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"type\": \"CAT\",\n    \"name\": \"Miles\",\n    \"ownerId\": 1,\n    \"birthDate\": \"2019-12-16\",\n    \"notes\": \"Miles loves Java!\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8082/pet",
+					"protocol": "http",
+					"host": [ "localhost" ],
+					"port": "8082",
+					"path": [ "pet" ]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Pet By Id",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8082/pet/1",
+					"protocol": "http",
+					"host": [ "localhost" ],
+					"port": "8082",
+					"path": [ "pet", "1" ]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get All Pets",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8082/pet",
+					"protocol": "http",
+					"host": [ "localhost" ],
+					"port": "8082",
+					"path": [ "pet" ]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Pets By Owner",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8082/pet/owner/1",
+					"protocol": "http",
+					"host": [ "localhost" ],
+					"port": "8082",
+					"path": [ "pet", "owner", "1" ]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Schedule",
+			"request": {
+				"method": "POST",
+				"header": [
+					{ "key": "Content-Type", "value": "application/json" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"employeeIds\": [1],\n    \"petIds\": [1],\n    \"activities\": [\"PETTING\", \"FEEDING\"],\n    \"date\": \"2019-12-25\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8082/schedule",
+					"protocol": "http",
+					"host": [ "localhost" ],
+					"port": "8082",
+					"path": [ "schedule" ]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get All Schedules",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8082/schedule",
+					"protocol": "http",
+					"host": [ "localhost" ],
+					"port": "8082",
+					"path": [ "schedule" ]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Find Schedule By Pet",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8082/schedule/pet/1",
+					"protocol": "http",
+					"host": [ "localhost" ],
+					"port": "8082",
+					"path": [ "schedule", "pet", "1" ]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Find Schedule By Employee",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8082/schedule/employee/1",
+					"protocol": "http",
+					"host": [ "localhost" ],
+					"port": "8082",
+					"path": [ "schedule", "employee", "1" ]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Find Schedule By Owner",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8082/schedule/customer/1",
+					"protocol": "http",
+					"host": [ "localhost" ],
+					"port": "8082",
+					"path": [ "schedule", "customer", "1" ]
+				}
+			},
+			"response": []
+		}
+	]
+}
